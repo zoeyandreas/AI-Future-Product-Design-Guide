@@ -1,0 +1,270 @@
+<script>
+const THEMES = ['Wellbeing','Learning','Sustainability','AI & Future Technology','Accessibility','Future Homes','Future Schools','Future Cities'];
+
+const THEME_DATA = {
+  'Wellbeing': {
+    problem: "In the future, many young people may experience digital overload, anxiety, poor sleep and difficulty switching off from constant technology.",
+    targetUser: "Teenagers, students or young adults who use screens heavily and need support with calm, focus and emotional wellbeing.",
+    inspiration: "Fitbit, Calm, fidget tools, sensory objects, wellness lamps and screen-free mindfulness products.",
+    opportunity: "Design a wearable, handheld or desk-based product that helps users pause, breathe, reset or disconnect from digital pressure.",
+    questions: [
+      "What causes stress or digital overload for your user?",
+      "How could your product give calm feedback without needing a screen?",
+      "What senses could it use — light, sound, vibration, touch, scent or temperature?",
+      "How could the product feel personal and non-embarrassing to use?",
+      "What makes your idea different from a normal wellbeing app?"
+    ]
+  },
+  'Learning': {
+    problem: "Future learners may study more independently, but may not always have instant teacher feedback or support.",
+    targetUser: "A secondary school student learning independently at home, in school or in a flexible future classroom.",
+    inspiration: "Flashcards, smart pens, AI tutors, Google Classroom, revision apps and interactive learning tools.",
+    opportunity: "Design a compact learning object that helps students check understanding, organise ideas or receive feedback.",
+    questions: [
+      "What does your learner struggle with most?",
+      "How could the product help without simply giving the answer?",
+      "Could it support memory, confidence, revision or creativity?",
+      "What physical interaction could make learning more engaging?",
+      "How would it encourage independence?"
+    ]
+  },
+  'Sustainability': {
+    problem: "Consumers may want to make sustainable choices but struggle to understand hidden environmental impacts.",
+    targetUser: "A teenager or young adult who wants to reduce waste, save energy or make better everyday choices.",
+    inspiration: "Too Good To Go, Olio, eco labels, refill products, reusable packaging and smart energy monitors.",
+    opportunity: "Design a product that helps users see, reduce or rethink waste, energy, materials or consumption.",
+    questions: [
+      "What waste problem are you focusing on?",
+      "How could your product change user behaviour?",
+      "Could it reuse, repair, refill or reduce something?",
+      "What materials would make sense for your concept?",
+      "How could the product show impact clearly?"
+    ]
+  },
+  'AI & Future Technology': {
+    problem: "As AI becomes more common, people may struggle to judge what is real, reliable, human-made or AI-generated.",
+    targetUser: "Young people using AI for learning, creativity, communication or daily decision-making.",
+    inspiration: "Fact-checking tools, AI assistants, smart devices, digital trust labels and browser extensions.",
+    opportunity: "Design a product that helps people use AI critically, safely and creatively.",
+    questions: [
+      "What AI-related problem are you solving?",
+      "How could your product help people think before trusting information?",
+      "Could it show warnings, confidence levels or reflective questions?",
+      "How might it support creativity rather than copying?",
+      "What would make the product feel futuristic but believable?"
+    ]
+  },
+  'Accessibility': {
+    problem: "Many environments are still not fully inclusive for people with visual, cognitive, physical or sensory needs.",
+    targetUser: "Someone who needs support navigating, understanding or interacting with everyday spaces or products.",
+    inspiration: "Smart canes, tactile maps, haptic feedback, subtitles, accessible controllers and inclusive design.",
+    opportunity: "Design a product that improves independence, confidence or access for a specific user group.",
+    questions: [
+      "Who exactly is your user?",
+      "What barrier are they experiencing?",
+      "How could the product support independence?",
+      "Could it use touch, sound, vibration or simple visual cues?",
+      "How will you avoid making the product feel medical or stigmatising?"
+    ]
+  },
+  'Future Homes': {
+    problem: "Future homes may be smaller, more expensive and more technology-driven, creating challenges around comfort, privacy and wellbeing.",
+    targetUser: "People living in compact flats, shared housing or smart homes.",
+    inspiration: "Nest, Dyson air purifiers, smart lighting, modular furniture and space-saving products.",
+    opportunity: "Design a home product that improves comfort, health, space, privacy or energy use.",
+    questions: [
+      "What future home problem are you solving?",
+      "Is your product for comfort, space, energy, air, sound or privacy?",
+      "How could it work without taking up much room?",
+      "What mood or atmosphere should it create?",
+      "How could it fit into daily routines?"
+    ]
+  },
+  'Future Schools': {
+    problem: "Future schools may use more technology and flexible learning, but students still need collaboration, focus and motivation.",
+    targetUser: "Students working in project teams, classrooms, workshops or creative learning spaces.",
+    inspiration: "Kanban boards, design studios, smart classrooms, task tokens and collaborative tools.",
+    opportunity: "Design a low-distraction product that supports teamwork, independence or creative problem-solving.",
+    questions: [
+      "What classroom problem are you solving?",
+      "How could the product support student autonomy?",
+      "Could it help with teamwork, feedback, time or confidence?",
+      "How might it reduce screen dependence?",
+      "How would teachers and students interact with it?"
+    ]
+  },
+  'Future Cities': {
+    problem: "Future cities may become crowded, noisy and stressful, making calm, safety and connection more important.",
+    targetUser: "Young people, commuters or city residents moving through busy urban environments.",
+    inspiration: "Micro gardens, public seating, navigation tools, wearable safety devices and biophilic design.",
+    opportunity: "Design a portable or public product that improves calm, safety, navigation or connection in the city.",
+    questions: [
+      "What city problem are you focusing on?",
+      "Where would your product be used?",
+      "How could it create calm, safety or connection?",
+      "Could it use light, sound, scent, nature or movement?",
+      "How would it fit into a busy urban environment?"
+    ]
+  }
+};
+
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+}
+
+function show(el){ el.style.display = ''; }
+function hide(el){ el.style.display = 'none'; }
+function empty(el){ el.innerHTML = ''; }
+
+// Tabs
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('sec-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// Research section
+let selectedTheme = '';
+const themeGrid = document.getElementById('theme-grid');
+
+THEMES.forEach(theme => {
+  const btn = document.createElement('button');
+  btn.className = 'theme-btn';
+  btn.textContent = theme;
+  btn.addEventListener('click', () => {
+    themeGrid.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedTheme = theme;
+    document.getElementById('btn-research').disabled = false;
+  });
+  themeGrid.appendChild(btn);
+});
+
+document.getElementById('btn-research').addEventListener('click', () => {
+  if (!selectedTheme) return;
+
+  const loadEl = document.getElementById('research-loading');
+  const errEl = document.getElementById('research-error');
+  const resEl = document.getElementById('research-results');
+
+  hide(errEl);
+  empty(resEl);
+  show(loadEl);
+
+  setTimeout(() => {
+    const d = THEME_DATA[selectedTheme];
+
+    resEl.innerHTML = `<div class="results-grid">
+      <div class="result-card">
+        <div class="result-label"><span>⚡</span> Future Problem</div>
+        <p class="result-text">${escHtml(d.problem)}</p>
+      </div>
+      <div class="result-card">
+        <div class="result-label"><span>👤</span> Target User</div>
+        <p class="result-text">${escHtml(d.targetUser)}</p>
+      </div>
+      <div class="result-card">
+        <div class="result-label"><span>🔍</span> Existing Inspiration</div>
+        <p class="result-text">${escHtml(d.inspiration)}</p>
+      </div>
+      <div class="result-card">
+        <div class="result-label"><span>🚀</span> Design Opportunity</div>
+        <p class="result-text">${escHtml(d.opportunity)}</p>
+      </div>
+      <div class="result-card wide">
+        <div class="result-label"><span>❓</span> Research Questions to Explore</div>
+        <ol class="q-list">${d.questions.map(q => `<li>${escHtml(q)}</li>`).join('')}</ol>
+      </div>
+    </div>`;
+
+    hide(loadEl);
+  }, 500);
+});
+
+// Visual prompt section
+let selectedForm = 'simple';
+
+document.getElementById('form-btns').addEventListener('click', e => {
+  const btn = e.target.closest('.form-btn');
+  if (!btn) return;
+  document.querySelectorAll('.form-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedForm = btn.dataset.form;
+});
+
+document.getElementById('btn-prompt').addEventListener('click', () => {
+  const product = document.getElementById('p-product').value.trim();
+  const user = document.getElementById('p-user').value.trim();
+  const context = document.getElementById('p-context').value.trim();
+  const goal = document.getElementById('p-goal').value.trim();
+
+  if (!product || !user || !context || !goal) {
+    alert('Please fill in all four fields first.');
+    return;
+  }
+
+  const prompt = `A future product design concept of a ${product}, designed for ${user}, set in ${context}. The product helps with ${goal}. The form language should be ${selectedForm}, simple, believable, clean, futuristic, suitable for rapid prototyping, product design presentation, 3D printable form, neutral background, high-quality concept design render.`;
+
+  document.getElementById('prompt-text').textContent = prompt;
+  show(document.getElementById('prompt-output'));
+});
+
+document.getElementById('btn-copy').addEventListener('click', () => {
+  const text = document.getElementById('prompt-text').textContent;
+  const btn = document.getElementById('btn-copy');
+
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => { btn.textContent = 'Copy Prompt'; }, 2000);
+  });
+});
+
+// Feedback section
+document.getElementById('btn-feedback').addEventListener('click', () => {
+  const idea = document.getElementById('idea-input').value.trim();
+
+  if (!idea) {
+    alert('Please describe your idea first.');
+    return;
+  }
+
+  const loadEl = document.getElementById('feedback-loading');
+  const errEl = document.getElementById('feedback-error');
+  const resEl = document.getElementById('feedback-results');
+
+  hide(errEl);
+  empty(resEl);
+  show(loadEl);
+
+  setTimeout(() => {
+    const feedback = {
+      strengths: "Your idea has a clear starting point and begins to connect a product with a real user need. This is a strong foundation because good design starts with understanding people, not just making something look futuristic.",
+      userNeed: "Try to define the user more specifically. Who exactly is this for, what situation are they in, and what difficulty are they experiencing?",
+      originality: "The idea has potential, but you should push it beyond existing products. Ask yourself: what makes this different from something already available?",
+      printFeasibility: "For 3D printing, keep the form simple. Avoid very thin parts, tiny details, fragile joints or complex moving mechanisms at the early prototype stage.",
+      simplifyForm: "Reduce the design into 2–3 main shapes. Think about whether it could be made from a simple shell, base, button, clip, stand or modular part.",
+      improvement: "Your next step is to sketch three different versions of the product and label how each one helps the user in a slightly different way."
+    };
+
+    const cards = [
+      ['strengths','Strengths','✅','#00e5a0',false],
+      ['userNeed','User Need','👤','#4fc3f7',false],
+      ['originality','Originality','💡','#ffd740',false],
+      ['printFeasibility','3D Print Feasibility','🖨️','#ce93d8',false],
+      ['simplifyForm','How to Simplify the Form','📐','#80cbc4',false],
+      ['improvement','One Improvement Suggestion','🎯','#ff8a65',true]
+    ];
+
+    resEl.innerHTML = `<div class="feedback-grid">${cards.map(([key,label,icon,color,wide]) => `
+      <div class="feedback-card${wide ? ' wide' : ''}" style="border-top:3px solid ${color}">
+        <div class="feedback-label" style="color:${color}">${icon} ${label}</div>
+        <p class="feedback-text">${escHtml(feedback[key])}</p>
+      </div>`).join('')}</div>`;
+
+    hide(loadEl);
+  }, 500);
+});
+</script>
